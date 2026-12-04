@@ -1,0 +1,5 @@
+# Clippy configuration. Reference: https://doc.rust-lang.org/clippy/lint_configuration.html
+
+# Product names that `doc_markdown` would otherwise want in backticks.
+# ".." keeps clippy's default list.
+doc-valid-idents = ["AeroSpace", ".."]

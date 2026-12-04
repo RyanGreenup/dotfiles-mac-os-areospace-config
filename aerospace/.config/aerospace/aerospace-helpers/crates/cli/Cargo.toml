@@ -1,0 +1,25 @@
+[package]
+name = "cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "aerospace-helpers"
+path = "src/main.rs"
+# The binary would document as `aerospace_helpers` and collide with the library crate.
+doc = false
+
+[dependencies]
+clap.workspace = true
+clap_complete.workspace = true
+aerospace_helpers.workspace = true
+
+[dev-dependencies]
+aerospace_socket.workspace = true
+tempfile.workspace = true
+workspace_checks.workspace = true
+
+[lints]
+workspace = true

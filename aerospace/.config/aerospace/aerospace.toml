@@ -2,8 +2,11 @@
 #
 # Install on the Mac:
 #   mkdir -p ~/.config/aerospace
-#   cp aerospace.toml niri.sh ~/.config/aerospace/
-#   chmod +x ~/.config/aerospace/niri.sh
+#   cp aerospace.toml ~/.config/aerospace/
+#   cargo install --path aerospace-helpers/crates/cli
+#
+# The binds below call the `aerospace-helpers` binary by name, so it must be on
+# the PATH that AeroSpace gives exec-and-forget commands.
 #
 # Don't keep a ~/.aerospace.toml as well, AeroSpace reports two configs as an ambiguity.
 #
@@ -71,13 +74,13 @@ on-window-detected = [
 # ---- Essentials -------------------------------------------------------
 alt-t = 'exec-and-forget open -na kitty --args --single-instance --directory "$HOME"'
 alt-shift-enter = 'exec-and-forget open -na Ghostty'
-alt-e = 'exec-and-forget ~/.config/aerospace/niri.sh note'
-alt-d = 'exec-and-forget ~/.config/aerospace/niri.sh launcher'
-alt-space = 'exec-and-forget ~/.config/aerospace/niri.sh launcher'
-alt-ctrl-enter = 'exec-and-forget ~/.config/aerospace/niri.sh apps'
+alt-e = 'exec-and-forget aerospace-helpers note'
+alt-d = 'exec-and-forget aerospace-helpers launcher'
+alt-space = 'exec-and-forget aerospace-helpers launcher'
+alt-ctrl-enter = 'exec-and-forget aerospace-helpers apps'
 alt-q = 'close'
-alt-ctrl-q = 'exec-and-forget ~/.config/aerospace/niri.sh kill'
-alt-shift-t = 'exec-and-forget ~/.config/aerospace/niri.sh theme-toggle'
+alt-ctrl-q = 'exec-and-forget aerospace-helpers kill'
+alt-shift-t = 'exec-and-forget aerospace-helpers theme-toggle'
 alt-shift-p = 'exec-and-forget pmset displaysleepnow'
 alt-shift-slash = 'exec-and-forget open -e ~/.config/aerospace/KEYBINDINGS.md'
 
@@ -85,15 +88,15 @@ alt-shift-slash = 'exec-and-forget open -e ~/.config/aerospace/KEYBINDINGS.md'
 alt-h = 'focus left'
 alt-l = 'focus right'
 # Down and up cross to the next or previous workspace at the edge.
-alt-j = 'exec-and-forget ~/.config/aerospace/niri.sh focus down'
-alt-k = 'exec-and-forget ~/.config/aerospace/niri.sh focus up'
+alt-j = 'exec-and-forget aerospace-helpers focus down'
+alt-k = 'exec-and-forget aerospace-helpers focus up'
 
 # ---- Move (niri: move-column-left/right, move-window-down/up) ----------
 alt-ctrl-h = 'swap left'
 alt-ctrl-l = 'swap right'
 # Down and up carry the window to the next or previous workspace at the edge.
-alt-ctrl-j = 'exec-and-forget ~/.config/aerospace/niri.sh move down'
-alt-ctrl-k = 'exec-and-forget ~/.config/aerospace/niri.sh move up'
+alt-ctrl-j = 'exec-and-forget aerospace-helpers move down'
+alt-ctrl-k = 'exec-and-forget aerospace-helpers move up'
 
 # ---- Monitors ----------------------------------------------------------
 alt-shift-h = 'focus-monitor left'
@@ -111,7 +114,7 @@ alt-cmd-h = 'focus-monitor left'
 alt-cmd-l = 'focus-monitor right'
 alt-cmd-shift-h = 'move-workspace-to-monitor left'
 alt-cmd-shift-l = 'move-workspace-to-monitor right'
-alt-cmd-s = 'exec-and-forget ~/.config/aerospace/niri.sh swap-workspaces'
+alt-cmd-s = 'exec-and-forget aerospace-helpers swap-workspaces'
 
 # ---- Workspaces --------------------------------------------------------
 alt-1 = 'workspace 1'
@@ -135,31 +138,31 @@ alt-ctrl-8 = 'move-node-to-workspace --focus-follows-window 8'
 alt-ctrl-9 = 'move-node-to-workspace --focus-follows-window 9'
 
 # Workspace down/up, skipping the scratchpad workspaces.
-alt-u = 'exec-and-forget ~/.config/aerospace/niri.sh nav next'
-alt-i = 'exec-and-forget ~/.config/aerospace/niri.sh nav prev'
-alt-pageDown = 'exec-and-forget ~/.config/aerospace/niri.sh nav next'
-alt-pageUp = 'exec-and-forget ~/.config/aerospace/niri.sh nav prev'
-alt-ctrl-u = 'exec-and-forget ~/.config/aerospace/niri.sh send next'
-alt-ctrl-i = 'exec-and-forget ~/.config/aerospace/niri.sh send prev'
-alt-ctrl-pageDown = 'exec-and-forget ~/.config/aerospace/niri.sh send next'
-alt-ctrl-pageUp = 'exec-and-forget ~/.config/aerospace/niri.sh send prev'
+alt-u = 'exec-and-forget aerospace-helpers nav next'
+alt-i = 'exec-and-forget aerospace-helpers nav prev'
+alt-pageDown = 'exec-and-forget aerospace-helpers nav next'
+alt-pageUp = 'exec-and-forget aerospace-helpers nav prev'
+alt-ctrl-u = 'exec-and-forget aerospace-helpers send next'
+alt-ctrl-i = 'exec-and-forget aerospace-helpers send prev'
+alt-ctrl-pageDown = 'exec-and-forget aerospace-helpers send next'
+alt-ctrl-pageUp = 'exec-and-forget aerospace-helpers send prev'
 
 # niri: Mod+Tab recent windows. Cmd+Tab and Cmd+Backtick stay native.
 alt-tab = 'focus-back-and-forth || workspace-back-and-forth'
 
 # ---- Column composition ------------------------------------------------
 # niri: consume-or-expel-window-left/right
-alt-leftSquareBracket = 'exec-and-forget ~/.config/aerospace/niri.sh consume-or-expel left'
-alt-rightSquareBracket = 'exec-and-forget ~/.config/aerospace/niri.sh consume-or-expel right'
+alt-leftSquareBracket = 'exec-and-forget aerospace-helpers consume-or-expel left'
+alt-rightSquareBracket = 'exec-and-forget aerospace-helpers consume-or-expel right'
 # niri: consume-window-into-column, expel-window-from-column
 alt-comma = 'join-with right'
-alt-period = 'exec-and-forget ~/.config/aerospace/niri.sh expel'
+alt-period = 'exec-and-forget aerospace-helpers expel'
 
 # ---- Sizing and layout modes -------------------------------------------
 # niri: switch-preset-column-width (1/4, 1/3, 1/2, 2/3, 3/4)
-alt-r = 'exec-and-forget ~/.config/aerospace/niri.sh preset width'
+alt-r = 'exec-and-forget aerospace-helpers preset width'
 # niri: switch-preset-window-height
-alt-shift-r = 'exec-and-forget ~/.config/aerospace/niri.sh preset height'
+alt-shift-r = 'exec-and-forget aerospace-helpers preset height'
 # niri: reset-window-height. Here it evens out every size on the workspace.
 alt-ctrl-r = 'balance-sizes'
 # niri: maximize-column (stays inside the gaps)
@@ -175,15 +178,15 @@ alt-v = 'layout floating tiling'
 alt-w = 'layout accordion tiles'
 
 # ---- Scratchpads -------------------------------------------------------
-alt-cmd-t = 'exec-and-forget ~/.config/aerospace/niri.sh scratch term'
-alt-m = 'exec-and-forget ~/.config/aerospace/niri.sh scratch music'
-alt-shift-a = 'exec-and-forget ~/.config/aerospace/niri.sh scratch volume'
+alt-cmd-t = 'exec-and-forget aerospace-helpers scratch term'
+alt-m = 'exec-and-forget aerospace-helpers scratch music'
+alt-shift-a = 'exec-and-forget aerospace-helpers scratch volume'
 
 # ---- Other -------------------------------------------------------------
 # niri: toggle-overview
 alt-o = 'exec-and-forget open -a "Mission Control"'
 # niri: fuzzel window jumper
-alt-slash = 'exec-and-forget ~/.config/aerospace/niri.sh jump'
+alt-slash = 'exec-and-forget aerospace-helpers jump'
 # niri: toggle-keyboard-shortcuts-inhibit. All bindings are off until
 # alt-esc is pressed again.
 alt-esc = 'mode passthrough'
