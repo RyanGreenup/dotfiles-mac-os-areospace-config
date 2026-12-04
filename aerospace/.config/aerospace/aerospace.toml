@@ -69,6 +69,9 @@ on-window-detected = [
   { if = 'test %{app-bundle-id} ~= firefox && test %{window-title} = Picture-in-Picture', run = 'layout floating' },
 ]
 
+[exec.env-vars]
+PATH = '${HOME}/.cargo/bin:/opt/homebrew/bin:/opt/homebrew/sbin:${PATH}'
+
 [mode.main.binding]
 
 # ---- Essentials -------------------------------------------------------
