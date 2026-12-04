@@ -1,0 +1,203 @@
+# AeroSpace config that mirrors my niri setup
+#
+# Install on the Mac:
+#   mkdir -p ~/.config/aerospace
+#   cp aerospace.toml niri.sh ~/.config/aerospace/
+#   chmod +x ~/.config/aerospace/niri.sh
+#
+# Don't keep a ~/.aerospace.toml as well, AeroSpace reports two configs as an ambiguity.
+#
+# Modifier translation:
+#   niri Mod (Super)  is  alt (Option)
+#   niri Alt          is  cmd   (so Mod+Alt+T becomes alt-cmd-t)
+#   Ctrl and Shift are unchanged.
+#
+# Layout translation: AeroSpace is an i3-style tree, not a scrolling strip.
+# The root container is forced horizontal, so each child of the root plays the
+# role of a niri column, and a vertical container inside it is a column that
+# holds several windows.
+
+config-version = 2
+
+start-at-login = true
+auto-reload-config = true
+
+after-startup-command = [
+  # Optional focus ring in the niri colors. Needs JankyBorders:
+  #   brew install FelixKratz/formulae/borders
+  # 'exec-and-forget borders active_color=0xffb4befe inactive_color=0xff45475a width=6.0',
+]
+
+enable-normalization-flatten-containers = true
+enable-normalization-opposite-orientation-for-nested-containers = true
+
+default-root-container-layout = 'tiles'
+# Always horizontal, so the root is a row of columns on every monitor.
+default-root-container-orientation = 'horizontal'
+
+# Used by alt-w (tabbed column).
+accordion-padding = 30
+
+# niri workspaces are dynamic, so none are kept alive when empty.
+persistent-workspaces = []
+
+on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
+
+# niri: focus-follows-mouse
+focus-follows-mouse.enabled = true
+
+automatically-unhide-macos-hidden-apps = false
+
+key-mapping.preset = 'qwerty'
+
+# niri: gaps 16
+gaps.inner.horizontal = 16
+gaps.inner.vertical = 16
+gaps.outer.left = 16
+gaps.outer.bottom = 16
+gaps.outer.top = 16
+gaps.outer.right = 16
+
+# niri window rules.
+on-window-detected = [
+  # Spotify lives on the music scratchpad workspace.
+  { if = 'test %{app-bundle-id} = com.spotify.client', run = 'move-node-to-workspace scratch-music' },
+  # Firefox picture-in-picture floats.
+  { if = 'test %{app-bundle-id} ~= firefox && test %{window-title} = Picture-in-Picture', run = 'layout floating' },
+]
+
+[mode.main.binding]
+
+# ---- Essentials -------------------------------------------------------
+alt-t = 'exec-and-forget open -na kitty --args --single-instance --directory "$HOME"'
+alt-shift-enter = 'exec-and-forget open -na Ghostty'
+alt-e = 'exec-and-forget ~/.config/aerospace/niri.sh note'
+alt-d = 'exec-and-forget ~/.config/aerospace/niri.sh launcher'
+alt-space = 'exec-and-forget ~/.config/aerospace/niri.sh launcher'
+alt-ctrl-enter = 'exec-and-forget ~/.config/aerospace/niri.sh apps'
+alt-q = 'close'
+alt-ctrl-q = 'exec-and-forget ~/.config/aerospace/niri.sh kill'
+alt-shift-t = 'exec-and-forget ~/.config/aerospace/niri.sh theme-toggle'
+alt-shift-p = 'exec-and-forget pmset displaysleepnow'
+alt-shift-slash = 'exec-and-forget open -e ~/.config/aerospace/KEYBINDINGS.md'
+
+# ---- Focus (niri: focus-column-left/right, focus-window-or-workspace) --
+alt-h = 'focus left'
+alt-l = 'focus right'
+# Down and up cross to the next or previous workspace at the edge.
+alt-j = 'exec-and-forget ~/.config/aerospace/niri.sh focus down'
+alt-k = 'exec-and-forget ~/.config/aerospace/niri.sh focus up'
+
+# ---- Move (niri: move-column-left/right, move-window-down/up) ----------
+alt-ctrl-h = 'swap left'
+alt-ctrl-l = 'swap right'
+# Down and up carry the window to the next or previous workspace at the edge.
+alt-ctrl-j = 'exec-and-forget ~/.config/aerospace/niri.sh move down'
+alt-ctrl-k = 'exec-and-forget ~/.config/aerospace/niri.sh move up'
+
+# ---- Monitors ----------------------------------------------------------
+alt-shift-h = 'focus-monitor left'
+alt-shift-j = 'focus-monitor down'
+alt-shift-k = 'focus-monitor up'
+alt-shift-l = 'focus-monitor right'
+
+alt-shift-ctrl-h = 'move-node-to-monitor --focus-follows-window left'
+alt-shift-ctrl-j = 'move-node-to-monitor --focus-follows-window down'
+alt-shift-ctrl-k = 'move-node-to-monitor --focus-follows-window up'
+alt-shift-ctrl-l = 'move-node-to-monitor --focus-follows-window right'
+
+# niri: Mod+Alt+H/L and Mod+Alt+Shift+H/L
+alt-cmd-h = 'focus-monitor left'
+alt-cmd-l = 'focus-monitor right'
+alt-cmd-shift-h = 'move-workspace-to-monitor left'
+alt-cmd-shift-l = 'move-workspace-to-monitor right'
+alt-cmd-s = 'exec-and-forget ~/.config/aerospace/niri.sh swap-workspaces'
+
+# ---- Workspaces --------------------------------------------------------
+alt-1 = 'workspace 1'
+alt-2 = 'workspace 2'
+alt-3 = 'workspace 3'
+alt-4 = 'workspace 4'
+alt-5 = 'workspace 5'
+alt-6 = 'workspace 6'
+alt-7 = 'workspace 7'
+alt-8 = 'workspace 8'
+alt-9 = 'workspace 9'
+
+alt-ctrl-1 = 'move-node-to-workspace --focus-follows-window 1'
+alt-ctrl-2 = 'move-node-to-workspace --focus-follows-window 2'
+alt-ctrl-3 = 'move-node-to-workspace --focus-follows-window 3'
+alt-ctrl-4 = 'move-node-to-workspace --focus-follows-window 4'
+alt-ctrl-5 = 'move-node-to-workspace --focus-follows-window 5'
+alt-ctrl-6 = 'move-node-to-workspace --focus-follows-window 6'
+alt-ctrl-7 = 'move-node-to-workspace --focus-follows-window 7'
+alt-ctrl-8 = 'move-node-to-workspace --focus-follows-window 8'
+alt-ctrl-9 = 'move-node-to-workspace --focus-follows-window 9'
+
+# Workspace down/up, skipping the scratchpad workspaces.
+alt-u = 'exec-and-forget ~/.config/aerospace/niri.sh nav next'
+alt-i = 'exec-and-forget ~/.config/aerospace/niri.sh nav prev'
+alt-pageDown = 'exec-and-forget ~/.config/aerospace/niri.sh nav next'
+alt-pageUp = 'exec-and-forget ~/.config/aerospace/niri.sh nav prev'
+alt-ctrl-u = 'exec-and-forget ~/.config/aerospace/niri.sh send next'
+alt-ctrl-i = 'exec-and-forget ~/.config/aerospace/niri.sh send prev'
+alt-ctrl-pageDown = 'exec-and-forget ~/.config/aerospace/niri.sh send next'
+alt-ctrl-pageUp = 'exec-and-forget ~/.config/aerospace/niri.sh send prev'
+
+# niri: Mod+Tab recent windows. Cmd+Tab and Cmd+Backtick stay native.
+alt-tab = 'focus-back-and-forth || workspace-back-and-forth'
+
+# ---- Column composition ------------------------------------------------
+# niri: consume-or-expel-window-left/right
+alt-leftSquareBracket = 'exec-and-forget ~/.config/aerospace/niri.sh consume-or-expel left'
+alt-rightSquareBracket = 'exec-and-forget ~/.config/aerospace/niri.sh consume-or-expel right'
+# niri: consume-window-into-column, expel-window-from-column
+alt-comma = 'join-with right'
+alt-period = 'exec-and-forget ~/.config/aerospace/niri.sh expel'
+
+# ---- Sizing and layout modes -------------------------------------------
+# niri: switch-preset-column-width (1/4, 1/3, 1/2, 2/3, 3/4)
+alt-r = 'exec-and-forget ~/.config/aerospace/niri.sh preset width'
+# niri: switch-preset-window-height
+alt-shift-r = 'exec-and-forget ~/.config/aerospace/niri.sh preset height'
+# niri: reset-window-height. Here it evens out every size on the workspace.
+alt-ctrl-r = 'balance-sizes'
+# niri: maximize-column (stays inside the gaps)
+alt-f = 'fullscreen'
+# niri: fullscreen-window (covers the gaps too)
+alt-shift-f = 'fullscreen --no-outer-gaps'
+alt-minus = 'resize width -100'
+alt-equal = 'resize width +100'
+alt-shift-minus = 'resize height -100'
+alt-shift-equal = 'resize height +100'
+alt-v = 'layout floating tiling'
+# niri: toggle-column-tabbed-display
+alt-w = 'layout accordion tiles'
+
+# ---- Scratchpads -------------------------------------------------------
+alt-cmd-t = 'exec-and-forget ~/.config/aerospace/niri.sh scratch term'
+alt-m = 'exec-and-forget ~/.config/aerospace/niri.sh scratch music'
+alt-shift-a = 'exec-and-forget ~/.config/aerospace/niri.sh scratch volume'
+
+# ---- Other -------------------------------------------------------------
+# niri: toggle-overview
+alt-o = 'exec-and-forget open -a "Mission Control"'
+# niri: fuzzel window jumper
+alt-slash = 'exec-and-forget ~/.config/aerospace/niri.sh jump'
+# niri: toggle-keyboard-shortcuts-inhibit. All bindings are off until
+# alt-esc is pressed again.
+alt-esc = 'mode passthrough'
+# niri: quit. AeroSpace should not quit from a key, so this opens a small
+# service mode instead.
+alt-shift-e = 'mode service'
+
+# Every key goes to the focused app. alt-esc returns.
+[mode.passthrough.binding]
+alt-esc = 'mode main'
+
+[mode.service.binding]
+esc = ['reload-config', 'mode main']
+r = ['flatten-workspace-tree', 'mode main']
+b = ['balance-sizes', 'mode main']
+f = ['layout floating tiling', 'mode main']
+backspace = ['close-all-windows-but-current', 'mode main']
